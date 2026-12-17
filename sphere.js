@@ -3,7 +3,6 @@ import { RoundedBoxGeometry } from './hero-motion/vendor/RoundedBoxGeometry.js';
 
 const host = document.querySelector('#orb');
 const hero = document.querySelector('#top');
-const footer = document.querySelector('#contact');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const clock = new THREE.Clock();
 const { clamp, damp, smootherstep } = THREE.MathUtils;
@@ -411,9 +410,7 @@ function start() {
   }
   function updateStage() {
     const threshold = innerHeight * .48;
-    const next = footer.getBoundingClientRect().top < innerHeight * .77
-      ? 'footer'
-      : hero.getBoundingClientRect().bottom > threshold ? 'hero' : 'still';
+    const next = hero.getBoundingClientRect().bottom > threshold ? 'hero' : 'still';
     if (next !== nextStage) {
       nextStage = next;
       needsFrame = true;
@@ -451,7 +448,7 @@ function start() {
     tiltX = animating ? damp(tiltX, pointer.y, 5, dt) : tiltX;
     tiltY = animating ? damp(tiltY, pointer.x, 5, dt) : tiltY;
     const entryY = compact ? Math.min(hero.clientHeight * .57, cameraHeight * .60) : Math.min(hero.clientHeight * .47, cameraHeight * .48);
-    const goalY = (stage === 'footer' ? cameraHeight * .53 : entryY) + 100;
+    const goalY = entryY + 100;
     compositionY = animating ? damp(compositionY, goalY, 6, dt) : goalY;
     camera.setViewOffset(cameraWidth, cameraHeight, compact ? 0 : -cameraWidth * .205, cameraHeight * .5 - compositionY, cameraWidth, cameraHeight);
     const heroFit = Math.min(1, hero.clientHeight / cameraHeight);
@@ -489,7 +486,6 @@ function start() {
       beacon.material.opacity = .32 + pulse * .67;
     });
     for (const block of floatingBlocks) {
-      block.mesh.visible = stage !== 'footer';
       if (!block.mesh.visible) continue;
       const drift = quiet ? 0 : time;
       const spreadX = [-22, 23, -13][floatingBlocks.indexOf(block)] * burst;

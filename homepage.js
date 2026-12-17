@@ -54,30 +54,6 @@ document.querySelector('.all-products').addEventListener('click', () => {
   all.focus();
 });
 
-const requestRail = document.querySelector('.request-rail');
-const directionButtons = [...document.querySelectorAll('[data-request-direction]')];
-function updateRail() {
-  directionButtons[0].disabled = requestRail.scrollLeft <= 2;
-  directionButtons[1].disabled = requestRail.scrollLeft >= requestRail.scrollWidth - requestRail.clientWidth - 2;
-}
-requestRail.addEventListener('scroll', updateRail, { passive: true });
-new ResizeObserver(updateRail).observe(requestRail);
-updateRail();
-for (const button of directionButtons) {
-  button.addEventListener('click', () => {
-    requestRail.scrollBy({
-      left: Number(button.dataset.requestDirection) * (requestRail.firstElementChild.offsetWidth + 16),
-      behavior: reduceMotion.matches ? 'instant' : 'smooth',
-    });
-  });
-}
-document.querySelector('.all-requests').addEventListener('click', (event) => {
-  requestRail.classList.add('expanded');
-  document.querySelector('.rail-controls').hidden = true;
-  requestRail.focus({ preventScroll: true });
-  event.currentTarget.hidden = true;
-});
-
 const sceneItems = [...document.querySelectorAll('[data-scene-index]')];
 const sceneSteps = [...document.querySelectorAll('[data-scene-step]')];
 const sceneTrack = document.querySelector('.scene-accordion');
