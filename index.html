@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1650">
   <title>InterMat 数据空间</title>
-  <link rel="stylesheet" href="layout.css?v=scene-squeeze">
+  <link rel="stylesheet" href="layout.css?v=scene-copy-motion">
   <script type="importmap">{"imports":{"three":"./hero-motion/vendor/three.module.js"}}</script>
   <script type="module" src="sphere.js?v=header-spacer-fix"></script>
-  <script type="module" src="homepage.js?v=scene-synced-edges"></script>
+  <script type="module" src="homepage.js?v=scene-copy-soft-landing"></script>
 </head>
 <body>
     <header class="site-header">
@@ -19,9 +19,9 @@
         <a href="#scenes">场景应用</a>
         <a href="#requests">供需大厅</a>
         <a href="#contact">数据空间连接器</a>
-        <a class="connector-button" href="#contact">申请连接器</a>
       </nav>
       <div class="header-actions">
+        <a class="connector-button" href="#contact">申请连接器</a>
         <span class="workbench" aria-disabled="true">工作台</span>
         <form class="header-search" role="search"><input type="search" aria-label="搜索数据产品" placeholder="搜索数据产品" hidden><button class="header-icon search-toggle" type="button" aria-label="搜索" aria-expanded="false"><img src="assets/header-search.svg" alt=""></button></form>
         <span class="header-icon" role="img" aria-label="通知">
@@ -115,5 +115,29 @@
     <header><h2 id="scene-dialog-title"></h2><button class="button outline" type="button">关闭</button></header>
     <div class="dialog-content"></div>
   </dialog>
+  <script>
+    if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+      const files = ['index.html', 'layout.css', 'homepage.js', 'sphere.js'];
+      let revision;
+      async function checkPreview() {
+        try {
+          const responses = await Promise.all(files.map(file =>
+            fetch(file, { method: 'HEAD', cache: 'no-store' })
+          ));
+          if (responses.some(response => !response.ok)) return;
+          const next = responses.map(response => [
+            response.headers.get('last-modified'), response.headers.get('content-length')
+          ].join(':')).join('|');
+          if (revision && revision !== next) location.reload();
+          revision = next;
+        } catch {
+          // Retry when the local preview server is available again.
+        } finally {
+          setTimeout(checkPreview, 1200);
+        }
+      }
+      checkPreview();
+    }
+  </script>
 </body>
 </html>
