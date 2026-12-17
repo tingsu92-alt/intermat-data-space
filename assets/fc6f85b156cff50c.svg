@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1312317691">
+<rect id="Rectangle 34625277" x="7.24609" y="3.99609" width="33" height="40" rx="3.5" stroke="white"/>
+<g id="Rectangle 34625283">
+</g>
+<mask id="stroke0_0_4" fill="white">
+<path d="M12.4258 3.49609H20.4258V12.4961L16.4258 9.99609L12.4258 12.4961V3.49609Z"/>
+</mask>
+<path id="Rectangle 34625279" d="M12.4258 3.49609H20.4258V12.4961L16.4258 9.99609L12.4258 12.4961V3.49609Z" stroke-width="2" stroke="white" mask="url(#stroke0_0_4)"/>
+<line id="Line 664" x1="15.7812" y1="22.9961" x2="25.7812" y2="22.9961" stroke="white"/>
+<line id="Line 665" x1="15.7812" y1="29.9961" x2="31.7812" y2="29.9961" stroke="white"/>
+</g>
+</svg>

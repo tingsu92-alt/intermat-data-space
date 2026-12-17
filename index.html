@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1650">
+  <title>InterMat 数据空间</title>
+  <link rel="stylesheet" href="layout.css?v=scene-squeeze">
+  <script type="importmap">{"imports":{"three":"./hero-motion/vendor/three.module.js"}}</script>
+  <script type="module" src="sphere.js?v=header-spacer-fix"></script>
+  <script type="module" src="homepage.js?v=scene-synced-edges"></script>
+</head>
+<body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="有研集团 数据空间"><span class="brand-symbol" aria-hidden="true"></span><b>数据空间</b></a>
+      <nav aria-label="主导航">
+        <a href="#top" aria-current="page">首页</a>
+        <a href="#products">数据市场</a>
+        <a href="#scenes">场景应用</a>
+        <a href="#requests">供需大厅</a>
+        <a href="#contact">数据空间连接器</a>
+        <a class="connector-button" href="#contact">申请连接器</a>
+      </nav>
+      <div class="header-actions">
+        <span class="workbench" aria-disabled="true">工作台</span>
+        <form class="header-search" role="search"><input type="search" aria-label="搜索数据产品" placeholder="搜索数据产品" hidden><button class="header-icon search-toggle" type="button" aria-label="搜索" aria-expanded="false"><img src="assets/header-search.svg" alt=""></button></form>
+        <span class="header-icon" role="img" aria-label="通知">
+          <img src="assets/76e75d47ebb36c90.svg" alt="">
+          <img class="notification-dot" src="assets/426e89d181977730.svg" alt="">
+        </span>
+        <span class="header-icon" role="img" aria-label="用户"><img src="assets/50ad2f9909dc13e3.svg" alt=""></span>
+      </div>
+    </header>
+  <div id="orb" aria-hidden="true"></div>
+  <div id="top" class="hero">
+    <div class="header-spacer" aria-hidden="true"></div>
+    <div class="hero-main wrap">
+      <h1 aria-label="共建材料数据生态，共创产业智能未来">
+        <span class="hero-title-line" aria-hidden="true">
+          <span class="hero-title-char" style="--char-order:0">共</span>
+          <span class="hero-title-char" style="--char-order:1">建</span>
+          <span class="hero-title-char" style="--char-order:2">材</span>
+          <span class="hero-title-char" style="--char-order:3">料</span>
+          <span class="hero-title-char" style="--char-order:4">数</span>
+          <span class="hero-title-char" style="--char-order:5">据</span>
+          <span class="hero-title-char" style="--char-order:6">生</span>
+          <span class="hero-title-char" style="--char-order:7">态</span>
+        </span>
+        <span class="hero-title-line" aria-hidden="true">
+          <span class="hero-title-char" style="--char-order:8">共</span>
+          <span class="hero-title-char" style="--char-order:9">创</span>
+          <span class="hero-title-char" style="--char-order:10">产</span>
+          <span class="hero-title-char" style="--char-order:11">业</span>
+          <span class="hero-title-char" style="--char-order:12">智</span>
+          <span class="hero-title-char" style="--char-order:13">能</span>
+          <span class="hero-title-char" style="--char-order:14">未</span>
+          <span class="hero-title-char" style="--char-order:15">来</span>
+        </span>
+      </h1>
+    </div>
+    <div class="metrics"><div class="metric"><div><strong>260,000+</strong><span>材料品种（个）</span></div></div><div class="metric"><div><strong>230,000+</strong><span>国内外牌号数据（个）</span></div></div><div class="metric"><div><strong>200+</strong><span>标准和规范（个）</span></div></div><div class="metric"><div><strong>53</strong><span>产业链企业（家）</span></div></div></div>
+  </div>
+  <main>
+    <div class="discovery-surface"><section id="products" class="section wrap">
+      <header class="section-heading"><h2>热门数据产品</h2><p>以材料产品数据为核心， 辐射材料研发、 生产、 制造、 服役应用链数据</p></header>
+      <div class="tabs" role="group" aria-label="热门数据产品"><button type="button" data-product="0" aria-pressed="true">全部</button><button type="button" data-product="1" aria-pressed="false">数据集</button><button type="button" data-product="2" aria-pressed="false">数据模型</button><button type="button" data-product="3" aria-pressed="false">数据工具</button><button type="button" data-product="4" aria-pressed="false">数据应用</button><button type="button" data-product="5" aria-pressed="false">数据报告</button><button type="button" data-product="6" aria-pressed="false">API产品</button></div>
+      <div class="products-grid"><article class="product-card" data-kind="1"><div class="product-image" style="--card-image:url(assets/e79bb1fc945b824b.png)"><span>数据集</span></div><div class="product-copy"><h3>低合金钢焊接数据集</h3><p>按母材牌号和焊接方法，查阅热输入与接头冲击功。</p></div></article><article class="product-card" data-kind="2"><div class="product-image" style="--card-image:url(assets/e88368072e82eb2f.png)"><span>数据模型</span></div><div class="product-copy"><h3>时效硬度预测模型</h3><p>输入铝合金成分、时效温度和时间，估算硬度变化。</p></div></article><article class="product-card" data-kind="3"><div class="product-image" style="--card-image:url(assets/b3551976b11795c9.png)"><span>数据工具</span></div><div class="product-copy"><h3>材料单位换算工具</h3><p>批量统一应力、密度与热导率单位，保留原始值。</p></div></article><article class="product-card" data-kind="4"><div class="product-image" style="--card-image:url(assets/c51a4cde23552ce9.png)"><span>数据应用</span></div><div class="product-copy"><h3>结构件选材应用</h3><p>按服役温度、强度和重量要求，比较候选材料。</p></div></article><article class="product-card" data-kind="1"><div class="product-image" style="--card-image:url(assets/e79bb1fc945b824b.png)"><span>数据集</span></div><div class="product-copy"><h3>铝合金疲劳数据集</h3><p>按应力比与试样状态，查阅不同牌号的疲劳曲线。</p></div></article><article class="product-card" data-kind="6"><div class="product-image" style="--card-image:url(assets/8e645898edf613dd.png)"><span>API产品</span></div><div class="product-copy"><h3>牌号查询 API</h3><p>提交牌号与标准号，返回成分范围及标准版本。</p></div></article><article class="product-card" data-kind="5"><div class="product-image" style="--card-image:url(assets/ce69f06d779d4778.png)"><span>数据报告</span></div><div class="product-copy"><h3>高温合金试验报告</h3><p>对比不同温度下的蠕变曲线与断裂时间。</p></div></article><article class="product-card" data-kind="2"><div class="product-image" style="--card-image:url(assets/e88368072e82eb2f.png)"><span>数据模型</span></div><div class="product-copy"><h3>热轧载荷预测模型</h3><p>根据板坯温度、厚度和压下量，估算各道次轧制力。</p></div></article><article class="product-card" data-kind="3"><div class="product-image" style="--card-image:url(assets/b3551976b11795c9.png)"><span>数据工具</span></div><div class="product-copy"><h3>曲线提取工具</h3><p>在试验图中标定坐标轴，提取曲线并导出数据点。</p></div></article><article class="product-card" data-kind="1"><div class="product-image" style="--card-image:url(assets/e79bb1fc945b824b.png)"><span>数据集</span></div><div class="product-copy"><h3>腐蚀试验数据集</h3><p>按介质、温度和暴露时间，查阅试样失重记录。</p></div></article><article class="product-card" data-kind="4"><div class="product-image" style="--card-image:url(assets/c51a4cde23552ce9.png)"><span>数据应用</span></div><div class="product-copy"><h3>质量追溯应用</h3><p>从异常试样追溯炉批、热处理记录与检验结果。</p></div></article><article class="product-card" data-kind="6"><div class="product-image" style="--card-image:url(assets/8e645898edf613dd.png)"><span>API产品</span></div><div class="product-copy"><h3>材料物性 API</h3><p>按牌号和温度查询密度、比热容与热导率。</p></div></article></div>
+      <button class="button outline all-products" type="button">查看全部产品</button>
+    </section>
+    <section id="scenes" class="section scene-section">
+      <div class="wrap">
+        <header class="section-heading"><h2>热门场景应用</h2><p>围绕材料产业链“研、产、造、用”全流程，提供仿真模拟计算、供应链协同、分布式AI模型训练等场景应用</p></header>
+        <div class="scene-toolbar"><div class="tabs" role="group" aria-label="热门场景应用"><button type="button" data-scene="0" aria-pressed="true">理论研究</button><button type="button" data-scene="1" aria-pressed="false">试验设计</button><button type="button" data-scene="2" aria-pressed="false">结果分析</button><button type="button" data-scene="3" aria-pressed="false">质量提升/成本优化</button><button type="button" data-scene="4" aria-pressed="false">产品创新/迭代</button></div><div class="scene-controls"><button type="button" data-scene-step="-1" aria-label="上一个场景"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><polyline points="14 6 8 12 14 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-scene-step="1" aria-label="下一个场景"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><polyline points="10 6 16 12 10 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><div class="scene-accordion" aria-label="场景应用展示"><article class="scene-card" style="--card-image:url(assets/06d59419196ba355.png)" data-scene-kind="0" data-scene-index="0" data-expanded="true"><button type="button" class="scene-cover-trigger" aria-label="材料多尺度集成计算与建模" aria-expanded="true"></button><div class="scene-card-copy"><h3>材料多尺度集成计算与建模</h3><p>基于统一算力和算法资源，实现全集团的材料计算任务调度、使用和模型沉淀</p><ul><li>提升仿真计算软件的使用频率</li><li>提升算力资源的利用效率</li><li>积累仿真计算模型资产</li></ul><button class="button scene-cta" type="button" data-scene-detail>了解详情</button></div></article><article class="scene-card" style="--card-image:url(assets/348a83ed2d30bc1e.png)" data-scene-kind="0" data-scene-index="1" data-expanded="false"><button type="button" class="scene-cover-trigger" aria-label="材料设计与性能预测" aria-expanded="false"></button><div class="scene-card-copy"><h3>材料设计与性能预测</h3><p>基于数据与模型实现材料性能预测及成分/结构反向设计</p><ul><li>减少无效实验数量</li><li>减低研发成本</li><li>缩短研发时间</li></ul><button class="button scene-cta" type="button" data-scene-detail>了解详情</button></div></article><article class="scene-card" style="--card-image:url(assets/9eddad544cffefb9.png)" data-scene-kind="0" data-scene-index="2" data-expanded="false"><button type="button" class="scene-cover-trigger" aria-label="仿真与计算协同" aria-expanded="false"></button><div class="scene-card-copy"><h3>仿真与计算协同</h3><p>自动调度多尺度仿真任务，并与实验形成协同验证机制</p><ul><li>提升仿真模型复用率</li><li>减少实体实验数量</li><li>初步验证方案可行性</li></ul><button class="button scene-cta" type="button" data-scene-detail>了解详情</button></div></article><article class="scene-card" style="--card-image:url(assets/f53743022188fba3.png)" data-scene-kind="1" data-scene-index="3" data-expanded="false"><button type="button" class="scene-cover-trigger" aria-label="智能实验设计" aria-expanded="false"></button><div class="scene-card-copy"><h3>智能实验设计</h3><p>基于当前认知状态自动设计实验矩阵并动态优化实验路径</p><ul><li>减少实验轮次</li><li>提高实验数据质量</li><li>为AI供高质量数据</li></ul><button class="button scene-cta" type="button" data-scene-detail>了解详情</button></div></article><article class="scene-card" style="--card-image:url(assets/ec9dc99b81efa742.png)" data-scene-kind="2" data-scene-index="4" data-expanded="false"><button type="button" class="scene-cover-trigger" aria-label="表征与测试智能分析" aria-expanded="false"></button><div class="scene-card-copy"><h3>表征与测试智能分析</h3><p>对表征与测试数据进行自动解析、异常识别与质量评估</p><ul><li>提升表征分析效率</li><li>减少重复测试次数</li></ul><button class="button scene-cta" type="button" data-scene-detail>了解详情</button></div></article><article class="scene-card" style="--card-image:url(assets/0d32e5f923b45fd0.png)" data-scene-kind="3" data-scene-index="5" data-expanded="false"><button type="button" class="scene-cover-trigger" aria-label="制备工艺优化" aria-expanded="false"></button><div class="scene-card-copy"><h3>制备工艺优化</h3><p>建立工艺参数与性能之间的映射模型，指导制备参数选择与工艺放大</p><ul><li>建立“工艺—参数—性能”映射模型</li><li>提升工艺稳定性</li><li>缩短工艺调试周期</li></ul><button class="button scene-cta" type="button" data-scene-detail>了解详情</button></div></article><article class="scene-card" style="--card-image:url(assets/fdcd9c15ca04bf34.png)" data-scene-kind="4" data-scene-index="6" data-expanded="false"><button type="button" class="scene-cover-trigger" aria-label="材料研发全流程编排" aria-expanded="false"></button><div class="scene-card-copy"><h3>材料研发全流程编排</h3><p>对材料设计、仿真、实验数据、表征数据、分析全过程进行目标驱动的统一编排与闭环管理</p><ul><li>缩短整体研发周期</li><li>常规研发过程实现标准化流程</li><li>降低人员素质差异带来的低效或错误问题</li></ul><button class="button scene-cta" type="button" data-scene-detail>了解详情</button></div></article><article class="scene-card" style="--card-image:url(assets/689e2f87fa5b6641.png)" data-scene-kind="4" data-scene-index="7" data-expanded="false"><button type="button" class="scene-cover-trigger" aria-label="科研知识高效检索" aria-expanded="false"></button><div class="scene-card-copy"><h3>科研知识高效检索</h3><p>构建材料知识图谱并提供科研辅助与知识推理能力</p><ul><li>提升知识复用率</li><li>提升文献调研效率</li></ul><button class="button scene-cta" type="button" data-scene-detail>了解详情</button></div></article><article class="scene-card" style="--card-image:url(assets/0fb6726394133c25.png)" data-scene-kind="4" data-scene-index="8" data-expanded="false"><button type="button" class="scene-cover-trigger" aria-label="数字孪生材料研发" aria-expanded="false"></button><div class="scene-card-copy"><h3>数字孪生材料研发</h3><p>构建材料研发流程数字孪生体，实现虚实结合的快速试错</p><ul><li>提升虚拟试错比例</li><li>降低实体实验成本</li></ul><button class="button scene-cta" type="button" data-scene-detail>了解详情</button></div></article></div></div>
+    </section>
+    </div><section id="spaces" class="section spaces">
+      <div class="wrap">
+        <header class="section-heading"><h2>产业共创空间</h2><p>聚合相似需求企业的“数据朋友圈”，助力数据互通与业务协同，实现价值共创</p></header>
+        <div class="space-tiles"><article class="space-tile featured"><img src="assets/3677b8b154b4641e.png" alt="" class="" loading="lazy"><h3>产品质量分级对标</h3><p>基于传感器数据（温度、压力）、历史良品率记录、材料性能参数（如屈服强度）等数据，构建行业典型产品质量分级对标模型，匹配行业最优生产参数。</p><ul><li>提升产品质量稳定性</li><li>提高产能利用率</li></ul><a class="button primary" href="#contact">立即加入</a></article><article class="space-tile"><div class="space-symbol symbol-1" aria-hidden="true"></div><h3>材料成本估算</h3></article><article class="space-tile"><div class="space-symbol symbol-2" aria-hidden="true"></div><h3>材料产品数字护照</h3></article><article class="space-tile"><div class="space-symbol symbol-3" aria-hidden="true"></div><h3>石化领域</h3></article></div>
+      </div>
+    </section>
+    <section id="services" class="section wrap">
+      <header class="section-heading"><h2>材料数据服务</h2><p>从原始数据到资产化，打通材料数据价值链</p></header>
+      <div class="service-grid">
+        <div class="service-tabs" role="group" aria-label="材料数据服务"><button type="button" data-service="0" aria-pressed="true">材料数据集建设</button><button type="button" data-service="1" aria-pressed="false">材料数据治理</button><button type="button" data-service="2" aria-pressed="false">数据托管</button></div>
+        <div><article class="service-panel" data-service-panel="0"><div class="service-decoration" aria-hidden="true"><img src="assets/390b817ef53bff29.svg" alt="" class="" loading="lazy"></div><div class="service-copy"><h3>材料数据集建设</h3><p>通过整合各类材料信息，如成分、性能、加工工艺等，构建系统化与标准化的数据集。这能为企业提供全面且精准的数据基础，打破数据孤岛，方便研发</p></div></article><article class="service-panel" data-service-panel="1" hidden><div class="service-decoration" aria-hidden="true"><img src="assets/080c48d7f4eaf512.svg" alt="" class="" loading="lazy"></div><div class="service-copy"><h3>材料数据治理</h3><p>对材料数据进行清洗、分类、关联和质量管控，确保数据准确、完整与一致性。这有助于消除数据混乱，优化数据存储结构</p></div></article><article class="service-panel" data-service-panel="2" hidden><div class="service-decoration" aria-hidden="true"><img src="assets/b46306d9eb226dcc.svg" alt="" class="" loading="lazy"></div><div class="service-copy"><h3>数据托管</h3><p>为企业提供专业的材料数据存储与管理服务，配备高安全级别的数据中心和先进的备份技术，保障数据安全。同时，负责数据的日常维护和更新</p></div></article></div>
+      </div>
+    </section>
+    <section id="requests" class="section wrap">
+      <header class="section-heading request-heading"><div><h2>需求大厅</h2><p>汇聚材料数据需求与供给，促进资源高效流通与合作创新</p></div>
+        <div class="rail-controls"><button type="button" aria-label="上一组" data-request-direction="-1">‹</button><button type="button" aria-label="下一组" data-request-direction="1">›</button></div>
+      </header>
+      <div class="request-rail" tabindex="0" aria-label="需求大厅"><article class="request-card"><img src="assets/bc02a5b66c8e1663.png" alt="" class="" loading="lazy"><div><h3>Q345低合金高强度钢力学性能数据需求</h3><p>需求Q345系列低合金高强度钢在不同温度下的力学性能数据，包括抗拉强度、屈服强度、延伸率等关键指标。</p><small>发布时间：2025-12-10</small></div></article><article class="request-card"><img src="assets/31d50b712c4f609b.png" alt="" class="" loading="lazy"><div><h3>304不锈钢耐腐蚀性测试数据需求</h3><p>需整合304不锈钢在不同腐蚀环境下的耐腐蚀性能数据，支持材料选型和产品设计优化。</p><small>发布时间：2025-12-10</small></div></article><article class="request-card"><img src="assets/e7d21990ab353b60.png" alt="" class="" loading="lazy"><div><h3>高温合金GH4169成分及性能数据需求</h3><p>需要GH4169高温合金的化学成分、高温力学性能、持久蠕变等完整数据，支持航空航天零部件设计。</p><small>发布时间：2025-12-10</small></div></article><article class="request-card"><img src="assets/5cbe48eea6f7690c.png" alt="" class="" loading="lazy"><div><h3>Q345低合金高强度钢力学性能数据需求</h3><p>需求Q345系列低合金高强度钢在不同温度下的力学性能数据，包括抗拉强度、屈服强度、延伸率等关键指标。</p><small>发布时间：2025-12-10</small></div></article><article class="request-card"><img src="assets/74f19c27c51797b2.png" alt="" class="" loading="lazy"><div><h3>304不锈钢耐腐蚀性测试数据需求</h3><p>需整合304不锈钢在不同腐蚀环境下的耐腐蚀性能数据，支持材料选型和产品设计优化。</p><small>发布时间：2025-12-10</small></div></article><article class="request-card"><img src="assets/8736cf33008c3f80.png" alt="" class="" loading="lazy"><div><h3>高温合金GH4169成分及性能数据需求</h3><p>需要GH4169高温合金的化学成分、高温力学性能、持久蠕变等完整数据，支持航空航天零部件设计。</p><small>发布时间：2025-12-10</small></div></article></div>
+      <button class="button outline all-requests" type="button">查看全部</button>
+    </section>
+    <section id="providers" class="providers">
+      <div class="wrap">
+        <header class="section-heading"><h2>热门数据提供方</h2><p>聚合可信数据与专业服务，共建产业数据生态</p></header>
+        <div class="logo-rail"><div class="logo-track"><div class="logo-set"><img src="assets/b452ed48cabc1163.png" alt="" class="" loading="lazy"><img src="assets/1fb071ba510d131c.png" alt="" class="" loading="lazy"><img src="assets/fe20f68d1bba1294.png" alt="" class="" loading="lazy"><img src="assets/a9b67ef627437cd9.png" alt="" class="" loading="lazy"><img src="assets/ace5877c6df70a35.png" alt="" class="" loading="lazy"><img src="assets/0c8a23b023c63363.png" alt="" class="" loading="lazy"><img src="assets/63116476a3aa25c2.png" alt="" class="" loading="lazy"><img src="assets/427f07c12c168bc8.png" alt="" class="" loading="lazy"><img src="assets/fbcf54cc1a0a2237.png" alt="" class="" loading="lazy"></div><div class="logo-set" aria-hidden="true"><img src="assets/b452ed48cabc1163.png" alt="" class="" loading="lazy"><img src="assets/1fb071ba510d131c.png" alt="" class="" loading="lazy"><img src="assets/fe20f68d1bba1294.png" alt="" class="" loading="lazy"><img src="assets/a9b67ef627437cd9.png" alt="" class="" loading="lazy"><img src="assets/ace5877c6df70a35.png" alt="" class="" loading="lazy"><img src="assets/0c8a23b023c63363.png" alt="" class="" loading="lazy"><img src="assets/63116476a3aa25c2.png" alt="" class="" loading="lazy"><img src="assets/427f07c12c168bc8.png" alt="" class="" loading="lazy"><img src="assets/fbcf54cc1a0a2237.png" alt="" class="" loading="lazy"></div></div></div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact" class="footer">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="有研集团 数据空间"><span class="brand-symbol" aria-hidden="true"></span><b>数据空间</b></a>
+      <div class="footer-grid">
+        <div><h2>我是数据需求方</h2><a href="#products">发现数据</a></div>
+        <div><h2>我是数据提供方</h2><a href="#services">数据接入</a><a href="#services">数据处理</a></div>
+        <div><h2>联系我们</h2><p>北京市朝阳区酒仙桥路6号院10号楼</p><a href="tel:01062181679">010-6218 1679</a><a href="mailto:xincaidao@matdao.com">xincaidao@matdao.com</a></div>
+        <div class="qr-grid"><figure><img src="assets/2dd3a756065be5d9.png" alt="" class="" loading="lazy"><figcaption>官方公众号</figcaption></figure><figure><img src="assets/934d5e3893caf52c.png" alt="" class="" loading="lazy"><figcaption>官方微信</figcaption></figure></div>
+      </div>
+      <small class="copyright">Copyright ©2026 北京新材道数智科技有限公司 版权所有 京ICP备18048761号</small>
+    </div>
+  </footer>
+  <dialog id="scene-dialog" aria-labelledby="scene-dialog-title">
+    <header><h2 id="scene-dialog-title"></h2><button class="button outline" type="button">关闭</button></header>
+    <div class="dialog-content"></div>
+  </dialog>
+</body>
+</html>
