@@ -1,6 +1,6 @@
 body.scenarios-page { background: #fff; }
 .scenarios-main { padding-top: 88px; color: var(--ink); }
-.scenarios-wrap { width: min(100% - 2 * var(--gutter), 1430px); margin-inline: auto; }
+.scenarios-wrap { width: min(100% - 2 * var(--gutter), var(--content-max)); margin-inline: auto; }
 .scenarios-intro {
   color: #f7f9ff;
   background:
@@ -129,3 +129,10 @@ body.scenarios-page { background: #fff; }
 
 .scenario-pagination { margin-top: 40px; }
 #scenario-results-title { scroll-margin-top: 124px; }
+
+@media (1001px <= width <= 1550px) {
+  .scenarios-intro-inner { padding-block: 50px 44px; }
+  .scenarios-intro h1 { font-size: clamp(34px, 3.15vw, 47px); }
+  .scenarios-layout { grid-template-columns: 180px minmax(0, 1fr); gap: 32px; padding-block: 32px 80px; }
+  .scenario-row { grid-template-columns: 120px minmax(0, 1fr) minmax(174px, .42fr); gap: 16px; padding-block: 17px; }
+}

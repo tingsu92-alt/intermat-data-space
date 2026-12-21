@@ -2,7 +2,7 @@ body.market-page { background: #f3f6fa; }
 .market-page .site-header::before { background: #fffffff5; }
 .market-page .footer { border-top: 1px solid #e0e8f1; }
 .market-main { padding: 88px 0 70px; }
-.market-wrap { width: min(100% - 2 * var(--gutter), 1430px); margin: 0 auto; }
+.market-wrap { width: min(100% - 2 * var(--gutter), var(--content-max)); margin: 0 auto; }
 .market-intro {
   display: grid;
   align-items: center;
@@ -180,4 +180,14 @@ body.market-page { background: #f3f6fa; }
   .market-filter-reset { inset-block-start: 15px; inset-inline-end: 15px; }
   .market-chip { padding-inline: 6px; }
   .market-results-head { align-items: flex-start; flex-wrap: wrap; }
+}
+
+@media (1001px <= width <= 1550px) {
+  .market-intro { min-height: 252px; margin-block: 20px; }
+  .market-intro h1 { font-size: clamp(32px, 3vw, 44px); }
+  .market-filters { padding: 16px 20px; }
+  .market-filter-reset { inset-block-start: 16px; inset-inline-end: 20px; }
+  .market-filter-row, .market-price { padding-block: 5px; }
+  .market-grid { gap: 14px; }
+  .market-card { min-height: 198px; padding: 16px; }
 }

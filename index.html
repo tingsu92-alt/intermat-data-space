@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1650">
   <title>InterMat 数据空间</title>
-  <link rel="stylesheet" href="layout.css?v=scene-entry-slide-20261221">
+  <link rel="stylesheet" href="layout.css?v=desktop-hero-fit-v2">
   <script type="importmap">{"imports":{"three":"./hero-motion/vendor/three.module.js"}}</script>
   <script type="module" src="sphere.js?v=homepage-globes-20261221-v2"></script>
   <script type="module" src="homepage.js?v=market-navigation-20261221"></script>
-  <script type="module" src="request-globe.js?v=homepage-globes-20261221-v2"></script>
+  <script type="module" src="request-globe.js?v=request-preview-v3"></script>
 </head>
 <body>
     <header class="site-header">
@@ -18,7 +18,7 @@
         <a href="#top" aria-current="page">首页</a>
         <a href="market.html">数据市场</a>
         <a href="scenes.html">场景应用</a>
-        <a href="#requests">供需大厅</a>
+        <a href="demand.html">供需大厅</a>
         <a href="#contact">数据空间连接器</a>
       </nav>
       <div class="header-actions">
@@ -92,7 +92,7 @@
     </div>
     <div class="demand-surface">
     <section id="requests" class="section wrap">
-      <header class="section-heading request-heading"><div><h2>需求大厅</h2><p>汇聚材料数据需求与供给，促进资源高效流通与合作创新</p><a class="demand-entry" href="#request-explorer">进入需求大厅<svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      <header class="section-heading request-heading"><div><h2>需求大厅</h2><p>汇聚材料数据需求与供给，促进资源高效流通与合作创新</p><a class="demand-entry" href="demand.html">进入需求大厅<svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </header>
     <section id="providers" class="providers">
       <div class="provider-content">
@@ -105,7 +105,72 @@
         <div class="request-popup"></div>
       </div>
       <div class="request-picker" role="group" aria-label="选择需求"></div>
-      <div class="request-rail" hidden><article class="request-card"><img src="assets/bc02a5b66c8e1663.png" alt="" class="" loading="lazy"><div><h3>Q345低合金高强度钢力学性能数据需求</h3><p>需求Q345系列低合金高强度钢在不同温度下的力学性能数据，包括抗拉强度、屈服强度、延伸率等关键指标。</p><small>发布时间：2025-12-10</small></div></article><article class="request-card"><img src="assets/31d50b712c4f609b.png" alt="" class="" loading="lazy"><div><h3>304不锈钢耐腐蚀性测试数据需求</h3><p>需整合304不锈钢在不同腐蚀环境下的耐腐蚀性能数据，支持材料选型和产品设计优化。</p><small>发布时间：2025-12-10</small></div></article><article class="request-card"><img src="assets/e7d21990ab353b60.png" alt="" class="" loading="lazy"><div><h3>高温合金GH4169成分及性能数据需求</h3><p>需要GH4169高温合金的化学成分、高温力学性能、持久蠕变等完整数据，支持航空航天零部件设计。</p><small>发布时间：2025-12-10</small></div></article><article class="request-card"><img src="assets/5cbe48eea6f7690c.png" alt="" class="" loading="lazy"><div><h3>Q345低合金高强度钢力学性能数据需求</h3><p>需求Q345系列低合金高强度钢在不同温度下的力学性能数据，包括抗拉强度、屈服强度、延伸率等关键指标。</p><small>发布时间：2025-12-10</small></div></article><article class="request-card"><img src="assets/74f19c27c51797b2.png" alt="" class="" loading="lazy"><div><h3>304不锈钢耐腐蚀性测试数据需求</h3><p>需整合304不锈钢在不同腐蚀环境下的耐腐蚀性能数据，支持材料选型和产品设计优化。</p><small>发布时间：2025-12-10</small></div></article><article class="request-card"><img src="assets/8736cf33008c3f80.png" alt="" class="" loading="lazy"><div><h3>高温合金GH4169成分及性能数据需求</h3><p>需要GH4169高温合金的化学成分、高温力学性能、持久蠕变等完整数据，支持航空航天零部件设计。</p><small>发布时间：2025-12-10</small></div></article></div>
+      <div class="request-rail" hidden>
+        <article class="request-card" data-status="待响应">
+          <div class="request-preview">
+            <header class="request-preview-meta"><span class="request-preview-status">待响应</span><span>数据 · 研发设计</span></header>
+            <h3>Q345低合金高强度钢力学性能数据需求</h3>
+            <section class="request-preview-summary"><p>需求Q345系列低合金高强度钢在不同温度下的力学性能数据，包括抗拉强度、屈服强度、延伸率等关键指标。</p><img src="assets/bc02a5b66c8e1663.png" alt="" width="68" height="52" loading="lazy"></section>
+            <footer class="request-preview-footer"><time datetime="2025-12-10">发布于 2025-12-10</time><span><span class="request-preview-price-label">参考预算</span><strong>¥8,000-15,000</strong></span></footer>
+          </div>
+        </article>
+        <article class="request-card" data-status="待响应">
+          <div class="request-preview">
+            <header class="request-preview-meta"><span class="request-preview-status">待响应</span><span>数据 · 应用服役</span></header>
+            <h3>304不锈钢耐腐蚀性测试数据需求</h3>
+            <section class="request-preview-summary"><p>需整合304不锈钢在不同腐蚀环境下的耐腐蚀性能数据，支持材料选型和产品设计优化。</p><img src="assets/31d50b712c4f609b.png" alt="" width="68" height="52" loading="lazy"></section>
+            <footer class="request-preview-footer"><time datetime="2025-12-10">发布于 2025-12-10</time><span><span class="request-preview-price-label">参考预算</span><strong>¥12,000-20,000</strong></span></footer>
+          </div>
+        </article>
+        <article class="request-card" data-status="待响应">
+          <div class="request-preview">
+            <header class="request-preview-meta"><span class="request-preview-status">待响应</span><span>数据 · 装备制造</span></header>
+            <h3>高温合金GH4169成分及性能数据需求</h3>
+            <section class="request-preview-summary"><p>需要GH4169高温合金的化学成分、高温力学性能、持久蠕变等完整数据，支持航空航天零部件设计。</p><img src="assets/e7d21990ab353b60.png" alt="" width="68" height="52" loading="lazy"></section>
+            <footer class="request-preview-footer"><time datetime="2025-12-10">发布于 2025-12-10</time><span><span class="request-preview-price-label">参考预算</span><strong>面议</strong></span></footer>
+          </div>
+        </article>
+        <article class="request-card" data-status="已完成">
+          <div class="request-preview">
+            <header class="request-preview-meta"><span class="request-preview-status">已完成</span><span>数据 · 材料生产</span></header>
+            <h3>轴承钢GCr15热处理工艺及性能数据需求</h3>
+            <section class="request-preview-summary"><p>需求GCr15轴承钢不同热处理工艺参数下的硬度、耐磨性、疲劳寿命等性能数据，支持轴承产品性能优化。</p><img src="assets/5cbe48eea6f7690c.png" alt="" width="68" height="52" loading="lazy"></section>
+            <footer class="request-preview-footer"><time datetime="2025-12-10">发布于 2025-12-10</time><span><span class="request-preview-price-label">参考预算</span><strong>¥10,000-18,000</strong></span></footer>
+          </div>
+        </article>
+        <article class="request-card" data-status="待响应">
+          <div class="request-preview">
+            <header class="request-preview-meta"><span class="request-preview-status">待响应</span><span>数据 · 装备制造</span></header>
+            <h3>H13工模具钢韧性与耐热性能数据需求</h3>
+            <section class="request-preview-summary"><p>需要H13热作模具钢的冲击韧性、红硬性、热疲劳性能等数据，支持高性能模具设计与制造。</p><img src="assets/74f19c27c51797b2.png" alt="" width="68" height="52" loading="lazy"></section>
+            <footer class="request-preview-footer"><time datetime="2025-12-10">发布于 2025-12-10</time><span><span class="request-preview-price-label">参考预算</span><strong>¥15,000-25,000</strong></span></footer>
+          </div>
+        </article>
+        <article class="request-card" data-status="待响应">
+          <div class="request-preview">
+            <header class="request-preview-meta"><span class="request-preview-status">待响应</span><span>数据 · 研发设计</span></header>
+            <h3>弹簧钢65Mn疲劳性能数据需求</h3>
+            <section class="request-preview-summary"><p>需求65Mn弹簧钢的疲劳极限、应力-应变曲线、弹性模量等数据，支持汽车悬架弹簧设计优化。</p><img src="assets/8736cf33008c3f80.png" alt="" width="68" height="52" loading="lazy"></section>
+            <footer class="request-preview-footer"><time datetime="2025-12-10">发布于 2025-12-10</time><span><span class="request-preview-price-label">参考预算</span><strong>¥6,000-12,000</strong></span></footer>
+          </div>
+        </article>
+        <article class="request-card" data-status="已完成">
+          <div class="request-preview">
+            <header class="request-preview-meta"><span class="request-preview-status">已完成</span><span>数据 · 应用服役</span></header>
+            <h3>耐候钢09CuPCrNi大气腐蚀数据需求</h3>
+            <section class="request-preview-summary"><p>需要09CuPCrNi耐候钢在不同气候环境下的长期大气腐蚀数据，支持桥梁、建筑等户外结构设计。</p><img src="assets/c1af2754af6b7dd2.png" alt="" width="68" height="52" loading="lazy"></section>
+            <footer class="request-preview-footer"><time datetime="2025-12-10">发布于 2025-12-10</time><span><span class="request-preview-price-label">参考预算</span><strong>面议</strong></span></footer>
+          </div>
+        </article>
+        <article class="request-card" data-status="待响应">
+          <div class="request-preview">
+            <header class="request-preview-meta"><span class="request-preview-status">待响应</span><span>数据 · 材料生产</span></header>
+            <h3>易切削钢Y12Pb切削性能参数数据需求</h3>
+            <section class="request-preview-summary"><p>需整合Y12Pb易切削钢的切削力、刀具寿命、表面粗糙度等切削加工性能数据，支持自动化加工工艺优化。</p><img src="assets/d0f4e44c6eb679ee.png" alt="" width="68" height="52" loading="lazy"></section>
+            <footer class="request-preview-footer"><time datetime="2025-12-10">发布于 2025-12-10</time><span><span class="request-preview-price-label">参考预算</span><strong>¥5,000-9,000</strong></span></footer>
+          </div>
+        </article>
+      </div>
     </section>
 
     </div>

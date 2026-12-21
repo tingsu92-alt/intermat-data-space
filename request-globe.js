@@ -60,8 +60,6 @@ function showRequest(cube) {
   if (selected !== index) {
     selected = index;
     const card = cards[index].cloneNode(true);
-    card.querySelector('p')?.remove();
-    card.querySelector('img')?.remove();
     popup.replaceChildren(card);
     if (!reduced.matches) card.animate([
       { opacity: 0, transform: 'translateY(12px) scale(.96)' },
