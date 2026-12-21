@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数据市场 · InterMat 数据空间</title>
+  <link rel="stylesheet" href="layout.css?v=market-card-labels-v2">
+  <link rel="stylesheet" href="market.css?v=market-card-tags-v16">
+  <script type="module" src="market.js?v=market-filter-memory-v17"></script>
+</head>
+<body class="market-page">
+<header class="site-header is-scrolled">
+      <a class="brand" href="index.html#top" aria-label="有研集团 数据空间"><span class="brand-symbol" aria-hidden="true"></span><b>数据空间</b></a>
+      <nav aria-label="主导航">
+        <a href="index.html#top">首页</a>
+        <a href="market.html" aria-current="page">数据市场</a>
+        <a href="index.html#scenes">场景应用</a>
+        <a href="index.html#requests">供需大厅</a>
+        <a href="index.html#contact">数据空间连接器</a>
+      </nav>
+      <div class="header-actions">
+        <a class="connector-button" href="index.html#contact">申请连接器</a>
+        <span class="workbench" aria-disabled="true">工作台</span>
+        <span class="header-icon" role="img" aria-label="通知">
+          <img src="assets/76e75d47ebb36c90.svg" alt="">
+          <img class="notification-dot" src="assets/426e89d181977730.svg" alt="">
+        </span>
+        <span class="header-icon" role="img" aria-label="用户"><img src="assets/50ad2f9909dc13e3.svg" alt=""></span>
+      </div>
+    </header>
+<main class="market-main">
+  <div class="market-wrap">
+    <section class="market-intro" aria-labelledby="market-title">
+      <div class="market-intro-copy">
+        <h1 id="market-title">数据市场</h1>
+        <p class="market-intro-description">发现材料数据集、模型、工具与应用</p>
+        <form class="market-search" role="search" id="market-search">
+          <img src="assets/header-search.svg" width="20" height="20" alt="">
+          <input id="market-query" name="q" type="search" aria-label="搜索数据产品" placeholder="搜索产品名称、关键词或数据提供方">
+          <button type="submit">搜索</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="market-filters" aria-labelledby="filters-title">
+      <button class="market-text market-filter-reset" id="market-reset" type="button">重置筛选</button>
+      <details class="market-filter-disclosure" open>
+        <summary id="market-filter-toggle" class="market-filter-title" aria-controls="market-filter-content">
+          <h2 id="filters-title">筛选条件</h2>
+          <span class="market-filter-toggle"><span class="market-collapse-label">收起</span><span class="market-expand-label">展开</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </summary>
+        <div id="market-filter-content">
+          <div id="market-filter-groups"></div>
+          <form class="market-price" id="market-price">
+            <label for="market-min">自定义价格</label>
+            <div class="market-price-fields">
+              <input type="number" min="0" step="0.01" id="market-min" name="min" aria-label="最低价格" placeholder="最低价">
+              <span aria-hidden="true">–</span>
+              <input type="number" min="0" step="0.01" id="market-max" name="max" aria-label="最高价格" placeholder="最高价">
+              <span>元</span><button class="market-outline" type="submit">查询</button>
+            </div>
+            <p class="market-error" id="market-price-error" role="alert" hidden>最高价格需大于或等于最低价格。</p>
+          </form>
+        </div>
+      </details>
+    </section>
+
+    <div id="market-active" class="market-active" aria-label="已选条件" hidden></div>
+    <section class="market-results" aria-labelledby="results-title">
+      <div class="market-results-head">
+        <div class="market-results-title"><h2 id="results-title">数据产品</h2><span id="market-count" role="status"></span></div>
+        <div class="market-results-actions">
+          <details class="market-sort" id="market-sort">
+            <summary aria-label="排序"><span id="market-sort-label">综合排序</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+            <div class="market-sort-menu" role="group" aria-label="排序方式">
+              <button type="button" data-sort="recommended">综合排序</button>
+              <button type="button" data-sort="price-up">价格从低到高</button>
+              <button type="button" data-sort="price-down">价格从高到低</button>
+              <button type="button" data-sort="date">最新上架</button>
+            </div>
+          </details>
+          <button class="button market-demand" type="button" id="market-publish"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M17 3 3 8.5l5.8 2.7L11.5 17 17 3Zm0 0-8.2 8.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>发布需求</button>
+        </div>
+      </div>
+      <div id="market-grid" class="market-grid" aria-busy="true"></div>
+      <p id="market-empty" class="market-empty" hidden></p>
+      <div class="market-pagination" id="market-pagination" hidden>
+        <nav id="market-pages" aria-label="产品分页"></nav>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog class="market-dialog" id="market-detail" aria-labelledby="detail-name">
+  <form method="dialog"><button class="market-close" aria-label="关闭产品详情">×</button></form>
+  <div id="market-detail-content"></div>
+</dialog>
+<dialog class="market-dialog" id="market-demand-dialog" aria-labelledby="demand-title">
+  <form method="dialog"><button class="market-close" aria-label="关闭需求表单">×</button></form>
+  <h2 id="demand-title">发布需求</h2>
+  <p>填写所需的数据及用途，保存为本机草稿。</p>
+  <form id="market-demand-form" class="market-demand-form">
+    <label>需求名称<input name="title" required maxlength="80" placeholder="例如：低合金钢焊接试验数据"></label>
+    <label>需求说明<textarea name="description" rows="4" required maxlength="600" placeholder="说明材料、数据范围和使用场景"></textarea></label>
+    <button class="market-outline" type="submit">保存草稿</button>
+    <p id="market-draft-status" role="status"></p>
+  </form>
+</dialog>
+<footer id="contact" class="footer">
+    <div class="wrap">
+      <a class="brand" href="index.html#top" aria-label="有研集团 数据空间"><span class="brand-symbol" aria-hidden="true"></span><b>数据空间</b></a>
+      <div class="footer-grid">
+        <div><h2>我是数据需求方</h2><a href="market.html">发现数据</a></div>
+        <div><h2>我是数据提供方</h2><a href="index.html#services">数据接入</a><a href="index.html#services">数据处理</a></div>
+        <div><h2>联系我们</h2><p>北京市朝阳区酒仙桥路6号院10号楼</p><a href="tel:01062181679">010-6218 1679</a><a href="mailto:xincaidao@matdao.com">xincaidao@matdao.com</a></div>
+        <div class="qr-grid"><figure><img src="assets/2dd3a756065be5d9.png" alt="" class="" loading="lazy"><figcaption>官方公众号</figcaption></figure><figure><img src="assets/934d5e3893caf52c.png" alt="" class="" loading="lazy"><figcaption>官方微信</figcaption></figure></div>
+      </div>
+      <small class="copyright">Copyright ©2026 北京新材道数智科技有限公司 版权所有 京ICP备18048761号</small>
+    </div>
+  </footer>
+</body>
+</html>

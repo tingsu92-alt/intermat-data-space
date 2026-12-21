@@ -1,70 +1,48 @@
+import { metalPalette, metalEnvironment } from './metallic-studio.js';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from './hero-motion/vendor/RoundedBoxGeometry.js';
 
 const host = document.querySelector('#orb');
 const hero = document.querySelector('#top');
+hero.prepend(host);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const clock = new THREE.Clock();
 const { clamp, damp, smootherstep } = THREE.MathUtils;
 
-function reflections(renderer) {
-  const studio = new THREE.Scene();
-  studio.background = new THREE.Color('#27305b');
-  const panels = [
-    [[-3, 5, 4], [6, 3], '#eff6ff', 5.6],
-    [[5, 0, 4], [2.4, 5], '#94bdff', 4.5],
-    [[3, 2, -4], [5, 4], '#987bff', 6.3],
-    [[-5, 1, -1], [2, 5], '#527bff', 6.2],
-    [[0, -4, 3], [7, 2], '#687bdb', 2.0],
-  ];
-  for (const [position, size, tone, intensity] of panels) {
-    const light = new THREE.Mesh(
-      new THREE.PlaneGeometry(...size),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(tone).multiplyScalar(intensity) }),
-    );
-    light.position.set(...position);
-    light.lookAt(0, 0, 0);
-    studio.add(light);
-  }
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const result = pmrem.fromScene(studio, .033, .1, 25);
-  pmrem.dispose();
-  for (const light of studio.children) {
-    light.geometry.dispose();
-    light.material.dispose();
-  }
-  return result.texture;
-}
+function reflections(renderer) { return metalEnvironment(renderer); }
 
+function brightMetal(tone = '#ffffff') {
+  return new THREE.MeshPhysicalMaterial({
+    color: tone, metalness: .9, roughness: .24,
+    envMapIntensity: 1.9, clearcoat: .35, clearcoatRoughness: .16,
+    emissive: 0x252631, emissiveIntensity: .015,
+  });
+}
 function buildGlobe() {
-  const pitch = .48;
   const radius = 3.1;
   const lattice = [];
-  for (let x = -7; x <= 7; x++) {
-    for (let y = -7; y <= 7; y++) {
-      for (let z = -7; z <= 7; z++) {
-        const point = new THREE.Vector3(x * pitch, y * pitch, z * pitch);
-        if (point.length() <= radius && point.length() >= radius - pitch * 1.13) lattice.push(point);
-      }
-    }
+  const count = 340;
+  const goldenAngle = Math.PI*(3-Math.sqrt(5));
+  for (let i=0;i<count;i++) {
+    const y=1-2*(i+.5)/count;
+    const ring=Math.sqrt(1-y*y);
+    const angle=i*goldenAngle;
+    const depth=radius + .065*Math.sin(i*17.31)+.035*Math.cos(i*9.7);
+    lattice.push(new THREE.Vector3(Math.cos(angle)*ring,y,Math.sin(angle)*ring).multiplyScalar(depth));
   }
   const body = new THREE.InstancedMesh(
     new RoundedBoxGeometry(.391, .391, .391, 2, .055),
-    new THREE.MeshPhysicalMaterial({ metalness: .94, roughness: .25, color: '#e4edff', envMapIntensity: 1.17 }),
+    brightMetal('#ffffff', true),
     lattice.length,
   );
   body.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   body.frustumCulled = false;
-  const silver = new THREE.Color('#bdcee9');
-  const tint = new THREE.Color();
+
   const transform = new THREE.Object3D();
   const color = new THREE.Color();
   const cells = lattice.map((point, index) => {
     const seed = (1 + Math.sin(index * 17.637)) / 2;
-    const blend = clamp(.5 + (point.x * .46 + point.y * .56 - point.z * .39) / (2 * radius), 0, 1);
-    const hue = .47 + smootherstep(blend, 0, 1) * .37;
-    tint.setHSL(hue, .78, .65, THREE.SRGBColorSpace);
-    color.copy(silver).lerp(tint, .69 + .19 * seed);
+    color.setHex(metalPalette[(index * 13 + Math.floor(index / 7)) % metalPalette.length]);
 
     body.setColorAt(index, color);
     const scatter = new THREE.Vector3(
@@ -77,8 +55,8 @@ function buildGlobe() {
     cells.forEach(({ point, seed, scatter }, index) => {
       const expansion = burst * (.34 + seed * .72);
       transform.position.copy(point).multiplyScalar(1 + expansion).addScaledVector(scatter, burst);
-      transform.rotation.set(burst * seed * 1.1, burst * scatter.x, burst * Math.sin(index + time) * .55);
-      transform.scale.setScalar(1 - .28 * burst);
+      transform.rotation.set(.045*Math.sin(index*7.3)+burst * seed * 1.1, .055*Math.cos(index*4.1)+burst * scatter.x, .04*Math.sin(index*5.7)+burst * Math.sin(index + time) * .55);
+      transform.scale.setScalar((.95+.06*seed)*(1 - .28 * burst));
       transform.updateMatrix();
       body.setMatrixAt(index, transform.matrix);
     });
@@ -92,7 +70,7 @@ function addFlow(curve, color, speed, offset, scene, packetCount = 1) {
   const tone = new THREE.Color(color);
   const haloTone = tone.clone().multiplyScalar(.82);
   const group = new THREE.Group();
-  for (const [radius, opacity] of [[.014, .96], [.045, .14]]) {
+  for (const [radius, opacity] of [[.012, 1.0], [.028, .07]]) {
     const geometry = new THREE.TubeGeometry(curve, 130, radius, 6, false);
     const material = new THREE.ShaderMaterial({
       transparent: true,
@@ -152,8 +130,7 @@ function createLightField() {
     depthWrite: false,
     uniforms: {
       focus: { value: new THREE.Vector2(.705, .53) },
-      aspect: { value: 1 },
-      frameScale: { value: 1 },
+      width: { value: 1 },
       time: { value: 0 },
       energy: { value: 0 },
     },
@@ -166,48 +143,46 @@ function createLightField() {
     `,
     fragmentShader: `
       uniform vec2 focus;
-      uniform float aspect, frameScale, time, energy;
+      uniform float width, time, energy;
       varying vec2 fieldUV;
 
-      vec2 rotateField(vec2 p, float angle) {
-        float c = cos(angle);
-        float s = sin(angle);
-        return mat2(c, -s, s, c) * p;
-      }
-
-      float lightBand(vec2 p, vec2 axes, float angle, float phase, float sharpness) {
-        vec2 q = rotateField(p, angle) / axes;
-        float radius = length(q);
-        float direction = atan(q.y, q.x);
-        float crescent = pow(max(0.0, .5 + .5 * cos(direction - phase)), 3.5);
-        float curvedRadius = radius + .06 * sin(direction * 2.0 + phase);
-        float delta = curvedRadius - 1.0;
-        float highlight = exp(-delta * delta * sharpness);
-        float falloff = exp(-delta * delta * 36.0);
-        return crescent * (.66 * highlight + .34 * falloff);
+      float panel(vec2 p, float left, float right, float top, float slope) {
+        float sides = smoothstep(left - .02, left + .02, p.x)
+          * (1.0 - smoothstep(right - .025, right + .025, p.x));
+        return sides * (1.0 - smoothstep(top - .026, top + .026, p.y - slope * (p.x - left)));
       }
 
       void main() {
-        vec2 p = (fieldUV - focus) * vec2(aspect, 1.0) / frameScale;
-        float halo = exp(-dot(p * vec2(1.05, 1.24), p * vec2(1.05, 1.24)) * 3.6);
-        float cooling = exp(-dot(p - vec2(.27,-.19), p - vec2(.27,-.19)) * 5.5);
-        float fill = exp(-dot(p - vec2(-.52, -.23), p - vec2(-.52, -.23)) * 2.3);
-        float flicker = 1.0 + .10 * sin(time * .49);
-        vec3 field = vec3(.0035,.010,.063);
-        field += vec3(.007,.035,.137) * halo;
-        field += vec3(.018,.012,.092) * cooling;
-        field += vec3(.003,.011,.053) * fill;
-        float reflection = lightBand(p + vec2(.095,.02), vec2(.61,.40), -.29, -1.13 + .07 * sin(time*.42), 1350.0);
-        float indigo = lightBand(p - vec2(.14,.025), vec2(.59,.48), .52, -.54 + .06 * cos(time*.36), 1040.0);
-        float bounce = lightBand(p + vec2(.13,.04), vec2(.49,.31), -.18, 1.76, 710.0);
-        field += vec3(.010,.070,.270) * reflection * flicker;
-        field += vec3(.050,.017,.190) * indigo * flicker;
-        field += vec3(.005,.053,.195) * bounce;
-        field += halo * energy * vec3(.006,.027,.092);
-        float edge = smoothstep(.04,.60,fieldUV.x);
-        field *= mix(.70, 1.0, edge);
+        vec2 uv = fieldUV;
+        float phase = uv.x * width / 7.5;
+        float refraction = sin(phase * 6.2831853);
+        float glint = pow(.5 + .5 * cos((phase - .19) * 6.2831853), 7.0);
+        vec2 glass = uv + vec2(refraction * .013, refraction * .006);
+
+        float topLight = smoothstep(.04, .99, uv.y + .16 * uv.x);
+        vec3 field = mix(vec3(.013, .020, .022), vec3(.247, .339, .405), topLight);
+        float drift = .013 * sin(time * .20);
+        float backPanel = panel(glass, .23 + drift, .73 + drift, .97, -.22);
+        float frontPanel = panel(glass, .37 + drift, .66 + drift, .67, .43);
+        float sidePanel = panel(glass, .69, .98, .47, -.28);
+        field = mix(field, vec3(.228, .333, .377), backPanel * topLight * .55);
+        field = mix(field, vec3(.015, .045, .051), frontPanel * .76);
+        field = mix(field, vec3(.035, .086, .10), sidePanel * .64);
+
+        float ribStrength = (.18 + .82 * max(backPanel, sidePanel))
+          * smoothstep(.01, .24, uv.y);
+        field *= 1.0 + ribStrength * (.36 * glint - .21 * refraction);
+        field += vec3(.032, .049, .059) * glint * ribStrength;
+        float reflection = exp(-25.0 * abs(glass.y - (.22 + .19 * glass.x)));
+        field += vec3(.050, .027, .012) * reflection * backPanel;
+
+        vec2 offset = (uv - focus) * vec2(1.4, 1.0);
+        field += vec3(.028, .042, .050) * exp(-dot(offset, offset) * 11.0) * (.55 + energy * .45);
+        float copyShade = .50 + .50 * smoothstep(.18, .64, uv.x);
+        field *= mix(1.0, copyShade, smoothstep(.04, .40, uv.y));
+        field = mix(vec3(.019, .013, .013), field, smoothstep(.0, .32, uv.y));
         float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233))) * 43758.5453) - .5;
-        field += grain * .0012;
+        field += grain * .0025;
         gl_FragColor = vec4(field, 1.0);
         #include <colorspace_fragment>
       }
@@ -223,13 +198,20 @@ function start() {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.15;
   host.append(renderer.domElement);
 
   const scene = new THREE.Scene();
   const backdrop = createLightField();
   scene.add(backdrop);
   scene.environment = reflections(renderer);
+  scene.add(new THREE.HemisphereLight(0xe5edf5, 0x20202a, .75));
+  for (const [tone,power,x,y,z] of [
+    [0xfff4e8,1.8,-3,4,5], [0xc9dfef,1.25,4,0,2], [0xe7b689,.8,0,-3,-4],
+  ]) {
+    const light = new THREE.DirectionalLight(tone,power);
+    light.position.set(x,y,z); scene.add(light);
+  }
   const camera = new THREE.PerspectiveCamera(37, 1, .1, 70);
   const sculpture = new THREE.Group();
   scene.add(sculpture);
@@ -238,13 +220,11 @@ function start() {
 
   const floatingGeometry = new RoundedBoxGeometry(1, 1, 1, 3, .10);
   const floatingBlocks = [
-    { tone: '#8bbcff', edge: 43, depth: -.55, phase: .35, x: .17, y: .48 },
-    { tone: '#b5a3f2', edge: 27, depth: -1.8, phase: 2.1, x: .77, y: .30 },
-    { tone: '#97cde9', edge: 57, depth: .72, phase: 4.3, x: .46, y: .52 },
+    { tone: '#f0bb8c', edge: 43, depth: -.55, phase: .35, x: .17, y: .48 },
+    { tone: '#e0dce9', edge: 27, depth: -1.8, phase: 2.1, x: .77, y: .30 },
+    { tone: '#f5f7fa', edge: 57, depth: .72, phase: 4.3, x: .46, y: .52 },
   ].map((style) => {
-    const mesh = new THREE.Mesh(floatingGeometry, new THREE.MeshPhysicalMaterial({
-      color: style.tone, metalness: .94, roughness: .28, envMapIntensity: 1.24,
-    }));
+    const mesh = new THREE.Mesh(floatingGeometry, brightMetal(style.tone));
     scene.add(mesh);
     return { ...style, mesh, anchorX: 0, anchorY: 0, size: 1 };
   });
@@ -389,7 +369,7 @@ function start() {
     renderer.setSize(cameraWidth, cameraHeight, false);
     camera.aspect = cameraWidth / cameraHeight;
     camera.position.z = compact ? 18.2 : 15.2;
-    compositionY = (compact ? Math.min(hero.clientHeight * .57, cameraHeight * .60) : Math.min(hero.clientHeight * .47, cameraHeight * .48)) + 100;
+    compositionY = (compact ? Math.min(hero.clientHeight * .57, cameraHeight * .60) : Math.min(hero.clientHeight * .47, cameraHeight * .48)) + 60;
     camera.setViewOffset(cameraWidth, cameraHeight, compact ? 0 : -cameraWidth * .205, cameraHeight * .5 - compositionY, cameraWidth, cameraHeight);
     camera.updateProjectionMatrix();
     fitFloatingBlocks();
@@ -448,11 +428,11 @@ function start() {
     tiltX = animating ? damp(tiltX, pointer.y, 5, dt) : tiltX;
     tiltY = animating ? damp(tiltY, pointer.x, 5, dt) : tiltY;
     const entryY = compact ? Math.min(hero.clientHeight * .57, cameraHeight * .60) : Math.min(hero.clientHeight * .47, cameraHeight * .48);
-    const goalY = entryY + 100;
+    const goalY = entryY + 60;
     compositionY = animating ? damp(compositionY, goalY, 6, dt) : goalY;
     camera.setViewOffset(cameraWidth, cameraHeight, compact ? 0 : -cameraWidth * .205, cameraHeight * .5 - compositionY, cameraWidth, cameraHeight);
     const heroFit = Math.min(1, hero.clientHeight / cameraHeight);
-    const globeScale = (compact ? .68 : 1.04) * heroFit;
+    const globeScale = (compact ? .646 : .988) * heroFit;
     orbBounds.radius = 3.22 * globeScale;
     pick.set(pointer.x * 2, -pointer.y * 2);
     camera.updateMatrixWorld();
@@ -478,7 +458,8 @@ function start() {
       shape(time, burst);
       previousBurst = burst;
     }
-    for (const { glow, opacity } of innerGlow) glow.material.opacity = opacity * (1 + burst * .38);
+    const innerGlowIntensity = THREE.MathUtils.lerp(1, .36, burst);
+    for (const { glow, opacity } of innerGlow) glow.material.opacity = opacity * innerGlowIntensity;
     [...flows, ...internalFlows].forEach(flow => flow.children.forEach(mesh => { mesh.material.uniforms.time.value = time; }));
     beacons.forEach((beacon, index) => {
       const pulse = .44 + .56 * (.5 + .5 * Math.sin(time * (1.25 + index * .08) + index * 2.4)) ** 2;
@@ -501,8 +482,7 @@ function start() {
     }
     const lighting = backdrop.material.uniforms;
     lighting.focus.value.set(compact ? .50 : .705, 1 - compositionY / cameraHeight);
-    lighting.aspect.value = cameraWidth / cameraHeight;
-    lighting.frameScale.value = heroFit;
+    lighting.width.value = cameraWidth;
     lighting.time.value = time;
     lighting.energy.value = burst;
     renderer.render(scene, camera);
