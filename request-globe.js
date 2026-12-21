@@ -1,4 +1,4 @@
-import { metalPalette, metalEnvironment } from './metallic-studio.js';
+import { metalPalette, metalEnvironment } from './metallic-studio.js?v=homepage-globes-20261221-v2';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from './hero-motion/vendor/RoundedBoxGeometry.js';
 
