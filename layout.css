@@ -1433,3 +1433,10 @@ button:active:not(:disabled), .button:active { filter: brightness(.88); }
 }
 .space-view-all:is(:hover, :focus-visible) { background: #093e8d; border-color: #093e8d; color: #fff; }
 #spaces .space-tiles:not([data-arc]) { margin-bottom: 28px; }
+
+/* Shared catalogue pagination */
+.catalog-pagination { display: flex; justify-content: center; align-items: center; margin-top: 32px; color: var(--muted); font-size: 13px; }
+.catalog-pagination nav { display: flex; gap: 8px; }
+.catalog-pagination button { min-width: 38px; min-height: 38px; border: 1px solid #dce5ef; border-radius: 50%; background: #fff; color: #093e8d; }
+.catalog-pagination button[aria-current="page"] { background: #093e8d; color: white; border-color: #093e8d; }
+.catalog-pagination button:disabled { opacity: .45; cursor: default; }

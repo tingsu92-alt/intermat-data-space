@@ -155,11 +155,6 @@ body.market-page { background: #f3f6fa; }
 .market-card-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; padding-top: 2px; }
 .market-card-footer strong { color: #c82632; font-size: 24px; font-weight: 600; }
 .market-card-footer small { color: var(--muted); font-size: 12px; }
-.market-pagination { display: flex; justify-content: center; align-items: center; margin-top: 32px; color: var(--muted); font-size: 13px; }
-.market-pagination nav { display: flex; gap: 8px; }
-.market-pagination button { min-width: 38px; min-height: 38px; border: 1px solid #dce5ef; border-radius: 50%; background: #fff; color: #093e8d; }
-.market-pagination button[aria-current="page"] { background: #093e8d; color: white; border-color: #093e8d; }
-.market-pagination button:disabled { opacity: .45; cursor: default; }
 .market-empty { padding: 48px 18px; text-align: center; border: 1px dashed #c9d8e7; border-radius: 10px; color: var(--muted); background: #fff; }
 .market-dialog { width: min(calc(100% - 32px), 530px); border: 1px solid #dce5ef; border-radius: 14px; padding: 27px; color: var(--ink); }
 .market-dialog::backdrop { background: #1024446e; }
